@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dynamic Pricing Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark">
+  <!-- animated bg -->
+  <canvas id="bgAnim" class="bg-anim"></canvas>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">₹</div>
+      <div>
+        <div class="title">Dynamic Pricing Dashboard</div>
+        <div class="subtitle">Amazon • Flipkart • Live</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="urlInput" type="text" placeholder="Paste Amazon/Flipkart product URL">
+      <button id="addBtn" class="btn-primary">Track Product</button>
+      <button id="themeBtn" class="btn-ghost">Toggle Theme</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Product Panel -->
+    <div class="panel glass">
+      <div class="input-row">
+        <div class="three-box" id="siteBox">—</div>
+        <div>
+          <div class="product-info">
+            <h2 id="pName">No product loaded</h2>
+            <div class="meta">
+              <div>Type: <b id="pType">-</b></div>
+              <div>Actual: <b id="pActual">-</b></div>
+              <div>Offer: <b id="pOffer">-</b></div>
+              <div>Min: <b id="pMin">-</b></div>
+              <div>Max: <b id="pMax">-</b></div>
+            </div>
+            <div class="actions">
+              <small id="statusText">Waiting for link…</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+
+    <!-- Charts -->
+    <div class="charts">
+      <div class="chart-card glass" id="cardMonths">
+        <div class="chart-header">Products Sold per Month</div>
+        <canvas id="barMonths"></canvas>
+      </div>
+
+      <div class="chart-card glass" id="cardSales">
+        <div class="chart-header">Sales Over Time</div>
+        <canvas id="lineSales"></canvas>
+      </div>
+
+      <div class="chart-card glass" id="cardRevenue">
+        <div class="chart-header">Revenue Over Time</div>
+        <canvas id="lineRevenue"></canvas>
+      </div>
+
+      <div class="chart-card glass" id="cardScatter">
+        <div class="chart-header">Price vs Units Sold</div>
+        <canvas id="scatterPriceUnits"></canvas>
+      </div>
+
+
+      <!-- Share Bar -->
+  <div style="
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 18px;
+    margin-top:16px;
+    border-radius:14px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px) saturate(140%);
+  ">
+    <!-- Left -->
+    <div style="display:flex; align-items:center;">
+      <span style="font-weight:600; font-size:14px; display:flex; align-items:center; gap:8px;">
+        <i class="fas fa-share-alt"></i> Share chart:
+      </span>
+      <select id="chartPicker" style="
+        margin-left:10px;
+        padding:8px 12px;
+        border-radius:10px;
+        border:1px solid rgba(255,255,255,0.2);
+        background:transparent;
+        color:#fff;
+        font-size:14px;
+        cursor:pointer;
+      ">
+        <option value="barMonths">Products Sold per Month</option>
+        <option value="lineSales">Sales Over Time</option>
+        <option value="lineRevenue">Revenue Over Time</option>
+        <option value="scatterPriceUnits">Price vs Units Sold</option>
+      </select>
+    </div>
+
+    <!-- Right -->
+    <div style="display:flex; align-items:center;">
+      <button id="btnShareWA" style="
+        width:42px; height:42px;
+        border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        font-size:18px; border:none; cursor:pointer; margin-left:8px;
+        color:#fff; background:#25D366;
+      ">
+        <i class="fab fa-whatsapp"></i>
+      </button>
+
+      <button id="btnShareTW" style="
+        width:42px; height:42px;
+        border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        font-size:18px; border:none; cursor:pointer; margin-left:8px;
+        color:#fff; background:#1DA1F2;
+      ">
+        <i class="fab fa-twitter"></i>
+      </button>
+
+      <button id="btnDownload" style="
+        width:42px; height:42px;
+        border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        font-size:18px; border:none; cursor:pointer; margin-left:8px;
+        color:#fff;
+        background:linear-gradient(90deg, #6366f1, #06b6d4);
+      ">
+        <i class="fas fa-download"></i>
+      </button>
+    </div>
+  </div>
+
+
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Voice Assistant Floating Mic -->
+  <button id="voiceBtn" class="voice-btn" title="Voice Assistant (click, then speak)">
+    🎙
+  </button>
+  <div id="voiceHint" class="voice-hint glass">Say: “show revenue chart”, “switch theme”, “track &lt;url&gt;”</div>
+
+  <audio id="ding" preload="auto">
+    <source src="data:audio/mp3;base64,//uQZAAAAAAAAAAAAAAAAAAAA..." type="audio/mpeg">
+  </audio>
+  <!-- Note: tiny silent-safe data URI placeholder; your browser will still "play" it. Replace with a real chime if you want. -->
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
